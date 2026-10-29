@@ -138,7 +138,8 @@ frappe.ui.misc.about = function () {
 		for (const app_name in versions) {
 			if (app_name === "frappe") continue;
 			const app = versions[app_name];
-			const display_app_name = app_name === "erpnext" ? "daxerp" : app_name;
+			const display_app_name =
+				{ erpnext: "daxerp", hrms: "daxhrms" }[app_name] || app_name;
 			const version_text = get_version_text(app);
 			const title = `${display_app_name}: ${app.version}`;
 
